@@ -1,0 +1,27 @@
+# Schichten für haac-bridge (CodeSkimr). Namensraum-Präfix aus dem Ordnerlayout abgeleitet; nach dem ersten Scan mit get_dependencies prüfen, ob CodeSkimr "custom_components." mitführt.
+
+[[layers]]
+name = "Api"
+namespaces = ["custom_components.haac_bridge.api"]
+may_use = ["Fachlogik", "Kern"]
+
+[[layers]]
+name = "Fachlogik"
+namespaces = [
+  "custom_components.haac_bridge.areas",
+  "custom_components.haac_bridge.audit",
+  "custom_components.haac_bridge.config",
+  "custom_components.haac_bridge.disabling",
+  "custom_components.haac_bridge.entities",
+  "custom_components.haac_bridge.exposure",
+  "custom_components.haac_bridge.history",
+  "custom_components.haac_bridge.instance",
+  "custom_components.haac_bridge.schedules",
+  "custom_components.haac_bridge.services",
+]
+may_use = ["Kern"]
+
+[[layers]]
+name = "Kern"
+namespaces = ["custom_components.haac_bridge.core", "custom_components.haac_bridge.const"]
+may_use = []
